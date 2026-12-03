@@ -1,4 +1,8 @@
 (function(){
+const root=document.documentElement,tb=document.getElementById('theme'),meta=document.querySelector('meta[name=theme-color]');
+function applyTheme(t){root.setAttribute('data-theme',t);const l=t==='light';if(meta)meta.content=l?'#ffffff':'#0b1410';if(tb){const s=l?'Mudar para o tema escuro':'Mudar para o tema claro';tb.setAttribute('aria-label',s);tb.title=s}}
+applyTheme(root.getAttribute('data-theme')==='light'?'light':'dark');
+if(tb)tb.addEventListener('click',()=>{const n=root.getAttribute('data-theme')==='light'?'dark':'light';applyTheme(n);try{localStorage.setItem('ls-theme',n)}catch(e){}});
 const b=document.getElementById('menu'),n=document.getElementById('links');
 if(b&&n){b.addEventListener('click',()=>n.classList.toggle('open'));n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>n.classList.remove('open')))}
 const y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();
